@@ -32,7 +32,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = [
-  "grpcio-tools>=1.85,<1.86",
+  "grpcio-tools>=1.86,<1.87",
   "pytest>=9",
   "pytest-asyncio>=1.4",
   "mypy>=2.3",
