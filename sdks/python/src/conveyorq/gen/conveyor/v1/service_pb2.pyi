@@ -7,7 +7,7 @@ from google.protobuf.internal import enum_type_wrapper as _enum_type_wrapper
 from google.protobuf import descriptor as _descriptor
 from google.protobuf import message as _message
 from collections.abc import Iterable as _Iterable, Mapping as _Mapping
-from typing import ClassVar as _ClassVar, Optional as _Optional, Union as _Union
+from typing import Any as _Any, ClassVar as _ClassVar, Optional as _Optional, Union as _Union
 DESCRIPTOR: _descriptor.FileDescriptor
 
 class TaskOutcome(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
@@ -78,7 +78,7 @@ class EnqueueRequest(_message.Message):
     concurrency_key: str
     retry_policy: _task_pb2.RetryPolicy
 
-    def __init__(self, task_id: _Optional[str]=..., queue: _Optional[str]=..., type: _Optional[str]=..., payload: _Optional[bytes]=..., content_type: _Optional[str]=..., metadata: _Optional[_Mapping[str, str]]=..., max_retry: _Optional[int]=..., timeout: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping]]=..., deadline: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]]=..., process_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]]=..., process_in: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping]]=..., unique_key: _Optional[str]=..., unique_ttl: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping]]=..., priority: _Optional[int]=..., retention: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping]]=..., group: _Optional[str]=..., expires_in: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping]]=..., expires_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]]=..., depends_on: _Optional[_Iterable[_Union[_task_pb2.TaskDependency, _Mapping]]]=..., concurrency_key: _Optional[str]=..., retry_policy: _Optional[_Union[_task_pb2.RetryPolicy, _Mapping]]=...) -> None:
+    def __init__(self, task_id: _Optional[str]=..., queue: _Optional[str]=..., type: _Optional[str]=..., payload: _Optional[bytes]=..., content_type: _Optional[str]=..., metadata: _Optional[_Mapping[str, str]]=..., max_retry: _Optional[int]=..., timeout: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping[_Any, _Any]]]=..., deadline: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping[_Any, _Any]]]=..., process_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping[_Any, _Any]]]=..., process_in: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping[_Any, _Any]]]=..., unique_key: _Optional[str]=..., unique_ttl: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping[_Any, _Any]]]=..., priority: _Optional[int]=..., retention: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping[_Any, _Any]]]=..., group: _Optional[str]=..., expires_in: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping[_Any, _Any]]]=..., expires_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping[_Any, _Any]]]=..., depends_on: _Optional[_Iterable[_Union[_task_pb2.TaskDependency, _Mapping[_Any, _Any]]]]=..., concurrency_key: _Optional[str]=..., retry_policy: _Optional[_Union[_task_pb2.RetryPolicy, _Mapping[_Any, _Any]]]=...) -> None:
         ...
 
 class EnqueueResponse(_message.Message):
@@ -86,7 +86,7 @@ class EnqueueResponse(_message.Message):
     TASK_FIELD_NUMBER: _ClassVar[int]
     task: TaskInfo
 
-    def __init__(self, task: _Optional[_Union[TaskInfo, _Mapping]]=...) -> None:
+    def __init__(self, task: _Optional[_Union[TaskInfo, _Mapping[_Any, _Any]]]=...) -> None:
         ...
 
 class EnqueueBatchRequest(_message.Message):
@@ -94,7 +94,7 @@ class EnqueueBatchRequest(_message.Message):
     TASKS_FIELD_NUMBER: _ClassVar[int]
     tasks: _containers.RepeatedCompositeFieldContainer[EnqueueRequest]
 
-    def __init__(self, tasks: _Optional[_Iterable[_Union[EnqueueRequest, _Mapping]]]=...) -> None:
+    def __init__(self, tasks: _Optional[_Iterable[_Union[EnqueueRequest, _Mapping[_Any, _Any]]]]=...) -> None:
         ...
 
 class EnqueueBatchResponse(_message.Message):
@@ -102,7 +102,7 @@ class EnqueueBatchResponse(_message.Message):
     RESULTS_FIELD_NUMBER: _ClassVar[int]
     results: _containers.RepeatedCompositeFieldContainer[EnqueueResult]
 
-    def __init__(self, results: _Optional[_Iterable[_Union[EnqueueResult, _Mapping]]]=...) -> None:
+    def __init__(self, results: _Optional[_Iterable[_Union[EnqueueResult, _Mapping[_Any, _Any]]]]=...) -> None:
         ...
 
 class EnqueueResult(_message.Message):
@@ -112,7 +112,7 @@ class EnqueueResult(_message.Message):
     task: TaskInfo
     error: str
 
-    def __init__(self, task: _Optional[_Union[TaskInfo, _Mapping]]=..., error: _Optional[str]=...) -> None:
+    def __init__(self, task: _Optional[_Union[TaskInfo, _Mapping[_Any, _Any]]]=..., error: _Optional[str]=...) -> None:
         ...
 
 class EnqueueTxRequest(_message.Message):
@@ -120,7 +120,7 @@ class EnqueueTxRequest(_message.Message):
     TASKS_FIELD_NUMBER: _ClassVar[int]
     tasks: _containers.RepeatedCompositeFieldContainer[EnqueueRequest]
 
-    def __init__(self, tasks: _Optional[_Iterable[_Union[EnqueueRequest, _Mapping]]]=...) -> None:
+    def __init__(self, tasks: _Optional[_Iterable[_Union[EnqueueRequest, _Mapping[_Any, _Any]]]]=...) -> None:
         ...
 
 class EnqueueTxResponse(_message.Message):
@@ -128,7 +128,7 @@ class EnqueueTxResponse(_message.Message):
     TASKS_FIELD_NUMBER: _ClassVar[int]
     tasks: _containers.RepeatedCompositeFieldContainer[TaskInfo]
 
-    def __init__(self, tasks: _Optional[_Iterable[_Union[TaskInfo, _Mapping]]]=...) -> None:
+    def __init__(self, tasks: _Optional[_Iterable[_Union[TaskInfo, _Mapping[_Any, _Any]]]]=...) -> None:
         ...
 
 class GetTaskRequest(_message.Message):
@@ -148,7 +148,7 @@ class EnqueueStreamRequest(_message.Message):
     chunk: bytes
     commit: PayloadCommit
 
-    def __init__(self, header: _Optional[_Union[EnqueueRequest, _Mapping]]=..., chunk: _Optional[bytes]=..., commit: _Optional[_Union[PayloadCommit, _Mapping]]=...) -> None:
+    def __init__(self, header: _Optional[_Union[EnqueueRequest, _Mapping[_Any, _Any]]]=..., chunk: _Optional[bytes]=..., commit: _Optional[_Union[PayloadCommit, _Mapping[_Any, _Any]]]=...) -> None:
         ...
 
 class PayloadCommit(_message.Message):
@@ -164,7 +164,7 @@ class GetTaskResponse(_message.Message):
     TASK_FIELD_NUMBER: _ClassVar[int]
     task: TaskInfo
 
-    def __init__(self, task: _Optional[_Union[TaskInfo, _Mapping]]=...) -> None:
+    def __init__(self, task: _Optional[_Union[TaskInfo, _Mapping[_Any, _Any]]]=...) -> None:
         ...
 
 class TaskInfo(_message.Message):
@@ -206,7 +206,7 @@ class TaskInfo(_message.Message):
     payload_chunked: bool
     payload_size: int
 
-    def __init__(self, id: _Optional[str]=..., queue: _Optional[str]=..., type: _Optional[str]=..., state: _Optional[_Union[_task_pb2.TaskState, str]]=..., priority: _Optional[int]=..., retried: _Optional[int]=..., max_retry: _Optional[int]=..., last_error: _Optional[str]=..., enqueued_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]]=..., process_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]]=..., completed_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]]=..., payload: _Optional[bytes]=..., content_type: _Optional[str]=..., started_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]]=..., progress: _Optional[int]=..., progress_message: _Optional[str]=..., payload_chunked: _Optional[bool]=..., payload_size: _Optional[int]=...) -> None:
+    def __init__(self, id: _Optional[str]=..., queue: _Optional[str]=..., type: _Optional[str]=..., state: _Optional[_Union[_task_pb2.TaskState, str]]=..., priority: _Optional[int]=..., retried: _Optional[int]=..., max_retry: _Optional[int]=..., last_error: _Optional[str]=..., enqueued_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping[_Any, _Any]]]=..., process_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping[_Any, _Any]]]=..., completed_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping[_Any, _Any]]]=..., payload: _Optional[bytes]=..., content_type: _Optional[str]=..., started_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping[_Any, _Any]]]=..., progress: _Optional[int]=..., progress_message: _Optional[str]=..., payload_chunked: _Optional[bool]=..., payload_size: _Optional[int]=...) -> None:
         ...
 
 class WorkerMessage(_message.Message):
@@ -226,7 +226,7 @@ class WorkerMessage(_message.Message):
     progress: Progress
     payload_ack: PayloadAck
 
-    def __init__(self, hello: _Optional[_Union[Hello, _Mapping]]=..., credit: _Optional[_Union[Credit, _Mapping]]=..., result: _Optional[_Union[Result, _Mapping]]=..., heartbeat: _Optional[_Union[Heartbeat, _Mapping]]=..., batch_result: _Optional[_Union[BatchResult, _Mapping]]=..., progress: _Optional[_Union[Progress, _Mapping]]=..., payload_ack: _Optional[_Union[PayloadAck, _Mapping]]=...) -> None:
+    def __init__(self, hello: _Optional[_Union[Hello, _Mapping[_Any, _Any]]]=..., credit: _Optional[_Union[Credit, _Mapping[_Any, _Any]]]=..., result: _Optional[_Union[Result, _Mapping[_Any, _Any]]]=..., heartbeat: _Optional[_Union[Heartbeat, _Mapping[_Any, _Any]]]=..., batch_result: _Optional[_Union[BatchResult, _Mapping[_Any, _Any]]]=..., progress: _Optional[_Union[Progress, _Mapping[_Any, _Any]]]=..., payload_ack: _Optional[_Union[PayloadAck, _Mapping[_Any, _Any]]]=...) -> None:
         ...
 
 class ServerMessage(_message.Message):
@@ -244,7 +244,7 @@ class ServerMessage(_message.Message):
     batch_dispatch: BatchDispatch
     payload_chunk: PayloadChunk
 
-    def __init__(self, welcome: _Optional[_Union[Welcome, _Mapping]]=..., dispatch: _Optional[_Union[Dispatch, _Mapping]]=..., cancel: _Optional[_Union[Cancel, _Mapping]]=..., ping: _Optional[_Union[Ping, _Mapping]]=..., batch_dispatch: _Optional[_Union[BatchDispatch, _Mapping]]=..., payload_chunk: _Optional[_Union[PayloadChunk, _Mapping]]=...) -> None:
+    def __init__(self, welcome: _Optional[_Union[Welcome, _Mapping[_Any, _Any]]]=..., dispatch: _Optional[_Union[Dispatch, _Mapping[_Any, _Any]]]=..., cancel: _Optional[_Union[Cancel, _Mapping[_Any, _Any]]]=..., ping: _Optional[_Union[Ping, _Mapping[_Any, _Any]]]=..., batch_dispatch: _Optional[_Union[BatchDispatch, _Mapping[_Any, _Any]]]=..., payload_chunk: _Optional[_Union[PayloadChunk, _Mapping[_Any, _Any]]]=...) -> None:
         ...
 
 class Hello(_message.Message):
@@ -378,7 +378,7 @@ class Welcome(_message.Message):
     min_sdk_version: str
     payload_chunk_window: int
 
-    def __init__(self, session_id: _Optional[str]=..., lease_ttl: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping]]=..., heartbeat_interval: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping]]=..., server_version: _Optional[str]=..., min_sdk_version: _Optional[str]=..., payload_chunk_window: _Optional[int]=...) -> None:
+    def __init__(self, session_id: _Optional[str]=..., lease_ttl: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping[_Any, _Any]]]=..., heartbeat_interval: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping[_Any, _Any]]]=..., server_version: _Optional[str]=..., min_sdk_version: _Optional[str]=..., payload_chunk_window: _Optional[int]=...) -> None:
         ...
 
 class Dispatch(_message.Message):
@@ -388,7 +388,7 @@ class Dispatch(_message.Message):
     task: _task_pb2.TaskEnvelope
     deadline: _timestamp_pb2.Timestamp
 
-    def __init__(self, task: _Optional[_Union[_task_pb2.TaskEnvelope, _Mapping]]=..., deadline: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]]=...) -> None:
+    def __init__(self, task: _Optional[_Union[_task_pb2.TaskEnvelope, _Mapping[_Any, _Any]]]=..., deadline: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping[_Any, _Any]]]=...) -> None:
         ...
 
 class PayloadAck(_message.Message):
@@ -424,7 +424,7 @@ class BatchDispatch(_message.Message):
     deadline: _timestamp_pb2.Timestamp
     group: str
 
-    def __init__(self, tasks: _Optional[_Iterable[_Union[_task_pb2.TaskEnvelope, _Mapping]]]=..., deadline: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]]=..., group: _Optional[str]=...) -> None:
+    def __init__(self, tasks: _Optional[_Iterable[_Union[_task_pb2.TaskEnvelope, _Mapping[_Any, _Any]]]]=..., deadline: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping[_Any, _Any]]]=..., group: _Optional[str]=...) -> None:
         ...
 
 class BatchResult(_message.Message):
@@ -432,7 +432,7 @@ class BatchResult(_message.Message):
     RESULTS_FIELD_NUMBER: _ClassVar[int]
     results: _containers.RepeatedCompositeFieldContainer[Result]
 
-    def __init__(self, results: _Optional[_Iterable[_Union[Result, _Mapping]]]=...) -> None:
+    def __init__(self, results: _Optional[_Iterable[_Union[Result, _Mapping[_Any, _Any]]]]=...) -> None:
         ...
 
 class Cancel(_message.Message):
@@ -460,7 +460,7 @@ class ListQueuesResponse(_message.Message):
     QUEUES_FIELD_NUMBER: _ClassVar[int]
     queues: _containers.RepeatedCompositeFieldContainer[QueueInfo]
 
-    def __init__(self, queues: _Optional[_Iterable[_Union[QueueInfo, _Mapping]]]=...) -> None:
+    def __init__(self, queues: _Optional[_Iterable[_Union[QueueInfo, _Mapping[_Any, _Any]]]]=...) -> None:
         ...
 
 class QueueInfo(_message.Message):
@@ -540,7 +540,7 @@ class ListRateLimitsResponse(_message.Message):
     LIMITS_FIELD_NUMBER: _ClassVar[int]
     limits: _containers.RepeatedCompositeFieldContainer[RateLimitInfo]
 
-    def __init__(self, limits: _Optional[_Iterable[_Union[RateLimitInfo, _Mapping]]]=...) -> None:
+    def __init__(self, limits: _Optional[_Iterable[_Union[RateLimitInfo, _Mapping[_Any, _Any]]]]=...) -> None:
         ...
 
 class SetQueueRateLimitRequest(_message.Message):
@@ -596,7 +596,7 @@ class ListConcurrencyLimitsResponse(_message.Message):
     LIMITS_FIELD_NUMBER: _ClassVar[int]
     limits: _containers.RepeatedCompositeFieldContainer[ConcurrencyLimitInfo]
 
-    def __init__(self, limits: _Optional[_Iterable[_Union[ConcurrencyLimitInfo, _Mapping]]]=...) -> None:
+    def __init__(self, limits: _Optional[_Iterable[_Union[ConcurrencyLimitInfo, _Mapping[_Any, _Any]]]]=...) -> None:
         ...
 
 class SetQueueConcurrencyLimitRequest(_message.Message):
@@ -642,7 +642,7 @@ class GroupConfigInfo(_message.Message):
     max_delay: _duration_pb2.Duration
     grace_period: _duration_pb2.Duration
 
-    def __init__(self, queue: _Optional[str]=..., group: _Optional[str]=..., max_size: _Optional[int]=..., max_delay: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping]]=..., grace_period: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping]]=...) -> None:
+    def __init__(self, queue: _Optional[str]=..., group: _Optional[str]=..., max_size: _Optional[int]=..., max_delay: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping[_Any, _Any]]]=..., grace_period: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping[_Any, _Any]]]=...) -> None:
         ...
 
 class ListGroupConfigsRequest(_message.Message):
@@ -656,7 +656,7 @@ class ListGroupConfigsResponse(_message.Message):
     CONFIGS_FIELD_NUMBER: _ClassVar[int]
     configs: _containers.RepeatedCompositeFieldContainer[GroupConfigInfo]
 
-    def __init__(self, configs: _Optional[_Iterable[_Union[GroupConfigInfo, _Mapping]]]=...) -> None:
+    def __init__(self, configs: _Optional[_Iterable[_Union[GroupConfigInfo, _Mapping[_Any, _Any]]]]=...) -> None:
         ...
 
 class SetGroupConfigRequest(_message.Message):
@@ -672,7 +672,7 @@ class SetGroupConfigRequest(_message.Message):
     max_delay: _duration_pb2.Duration
     grace_period: _duration_pb2.Duration
 
-    def __init__(self, queue: _Optional[str]=..., group: _Optional[str]=..., max_size: _Optional[int]=..., max_delay: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping]]=..., grace_period: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping]]=...) -> None:
+    def __init__(self, queue: _Optional[str]=..., group: _Optional[str]=..., max_size: _Optional[int]=..., max_delay: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping[_Any, _Any]]]=..., grace_period: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping[_Any, _Any]]]=...) -> None:
         ...
 
 class SetGroupConfigResponse(_message.Message):
@@ -734,7 +734,7 @@ class ListTasksResponse(_message.Message):
     tasks: _containers.RepeatedCompositeFieldContainer[TaskInfo]
     next_page_token: str
 
-    def __init__(self, tasks: _Optional[_Iterable[_Union[TaskInfo, _Mapping]]]=..., next_page_token: _Optional[str]=...) -> None:
+    def __init__(self, tasks: _Optional[_Iterable[_Union[TaskInfo, _Mapping[_Any, _Any]]]]=..., next_page_token: _Optional[str]=...) -> None:
         ...
 
 class CancelTaskRequest(_message.Message):
@@ -788,7 +788,7 @@ class RescheduleTaskRequest(_message.Message):
     process_at: _timestamp_pb2.Timestamp
     process_in: _duration_pb2.Duration
 
-    def __init__(self, id: _Optional[str]=..., process_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]]=..., process_in: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping]]=...) -> None:
+    def __init__(self, id: _Optional[str]=..., process_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping[_Any, _Any]]]=..., process_in: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping[_Any, _Any]]]=...) -> None:
         ...
 
 class RescheduleTaskResponse(_message.Message):
@@ -824,7 +824,7 @@ class BatchTasksResponse(_message.Message):
     RESULTS_FIELD_NUMBER: _ClassVar[int]
     results: _containers.RepeatedCompositeFieldContainer[TaskActionResult]
 
-    def __init__(self, results: _Optional[_Iterable[_Union[TaskActionResult, _Mapping]]]=...) -> None:
+    def __init__(self, results: _Optional[_Iterable[_Union[TaskActionResult, _Mapping[_Any, _Any]]]]=...) -> None:
         ...
 
 class TaskActionResult(_message.Message):
@@ -848,7 +848,7 @@ class ListCronResponse(_message.Message):
     ENTRIES_FIELD_NUMBER: _ClassVar[int]
     entries: _containers.RepeatedCompositeFieldContainer[CronEntry]
 
-    def __init__(self, entries: _Optional[_Iterable[_Union[CronEntry, _Mapping]]]=...) -> None:
+    def __init__(self, entries: _Optional[_Iterable[_Union[CronEntry, _Mapping[_Any, _Any]]]]=...) -> None:
         ...
 
 class CronEntry(_message.Message):
@@ -872,7 +872,7 @@ class CronEntry(_message.Message):
     paused: bool
     next_run_at: _timestamp_pb2.Timestamp
 
-    def __init__(self, id: _Optional[str]=..., spec: _Optional[str]=..., task_type: _Optional[str]=..., queue: _Optional[str]=..., payload: _Optional[bytes]=..., content_type: _Optional[str]=..., options: _Optional[_Union[_task_pb2.TaskOptions, _Mapping]]=..., paused: _Optional[bool]=..., next_run_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]]=...) -> None:
+    def __init__(self, id: _Optional[str]=..., spec: _Optional[str]=..., task_type: _Optional[str]=..., queue: _Optional[str]=..., payload: _Optional[bytes]=..., content_type: _Optional[str]=..., options: _Optional[_Union[_task_pb2.TaskOptions, _Mapping[_Any, _Any]]]=..., paused: _Optional[bool]=..., next_run_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping[_Any, _Any]]]=...) -> None:
         ...
 
 class UpsertCronRequest(_message.Message):
@@ -880,7 +880,7 @@ class UpsertCronRequest(_message.Message):
     ENTRY_FIELD_NUMBER: _ClassVar[int]
     entry: CronEntry
 
-    def __init__(self, entry: _Optional[_Union[CronEntry, _Mapping]]=...) -> None:
+    def __init__(self, entry: _Optional[_Union[CronEntry, _Mapping[_Any, _Any]]]=...) -> None:
         ...
 
 class UpsertCronResponse(_message.Message):
@@ -942,7 +942,7 @@ class ClusterInfoResponse(_message.Message):
     NODES_FIELD_NUMBER: _ClassVar[int]
     nodes: _containers.RepeatedCompositeFieldContainer[NodeInfo]
 
-    def __init__(self, nodes: _Optional[_Iterable[_Union[NodeInfo, _Mapping]]]=...) -> None:
+    def __init__(self, nodes: _Optional[_Iterable[_Union[NodeInfo, _Mapping[_Any, _Any]]]]=...) -> None:
         ...
 
 class NodeInfo(_message.Message):
@@ -952,7 +952,7 @@ class NodeInfo(_message.Message):
     address: str
     started_at: _timestamp_pb2.Timestamp
 
-    def __init__(self, address: _Optional[str]=..., started_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]]=...) -> None:
+    def __init__(self, address: _Optional[str]=..., started_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping[_Any, _Any]]]=...) -> None:
         ...
 
 class ListWorkerSessionsRequest(_message.Message):
@@ -966,7 +966,7 @@ class ListWorkerSessionsResponse(_message.Message):
     SESSIONS_FIELD_NUMBER: _ClassVar[int]
     sessions: _containers.RepeatedCompositeFieldContainer[WorkerSession]
 
-    def __init__(self, sessions: _Optional[_Iterable[_Union[WorkerSession, _Mapping]]]=...) -> None:
+    def __init__(self, sessions: _Optional[_Iterable[_Union[WorkerSession, _Mapping[_Any, _Any]]]]=...) -> None:
         ...
 
 class WorkerSession(_message.Message):
@@ -982,7 +982,7 @@ class WorkerSession(_message.Message):
     sdk_version: str
     connected_at: _timestamp_pb2.Timestamp
 
-    def __init__(self, id: _Optional[str]=..., queues: _Optional[_Iterable[str]]=..., concurrency: _Optional[int]=..., sdk_version: _Optional[str]=..., connected_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]]=...) -> None:
+    def __init__(self, id: _Optional[str]=..., queues: _Optional[_Iterable[str]]=..., concurrency: _Optional[int]=..., sdk_version: _Optional[str]=..., connected_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping[_Any, _Any]]]=...) -> None:
         ...
 
 class BrokerInfoRequest(_message.Message):
@@ -1050,7 +1050,7 @@ class WebhookWorker(_message.Message):
     request_timeout: _duration_pb2.Duration
     paused: bool
 
-    def __init__(self, name: _Optional[str]=..., url: _Optional[str]=..., queues: _Optional[_Mapping[str, int]]=..., concurrency: _Optional[int]=..., secrets: _Optional[_Iterable[str]]=..., batch_types: _Optional[_Iterable[str]]=..., request_timeout: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping]]=..., paused: _Optional[bool]=...) -> None:
+    def __init__(self, name: _Optional[str]=..., url: _Optional[str]=..., queues: _Optional[_Mapping[str, int]]=..., concurrency: _Optional[int]=..., secrets: _Optional[_Iterable[str]]=..., batch_types: _Optional[_Iterable[str]]=..., request_timeout: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping[_Any, _Any]]]=..., paused: _Optional[bool]=...) -> None:
         ...
 
 class ListWebhookWorkersRequest(_message.Message):
@@ -1064,7 +1064,7 @@ class ListWebhookWorkersResponse(_message.Message):
     WORKERS_FIELD_NUMBER: _ClassVar[int]
     workers: _containers.RepeatedCompositeFieldContainer[WebhookWorker]
 
-    def __init__(self, workers: _Optional[_Iterable[_Union[WebhookWorker, _Mapping]]]=...) -> None:
+    def __init__(self, workers: _Optional[_Iterable[_Union[WebhookWorker, _Mapping[_Any, _Any]]]]=...) -> None:
         ...
 
 class UpsertWebhookWorkerRequest(_message.Message):
@@ -1072,7 +1072,7 @@ class UpsertWebhookWorkerRequest(_message.Message):
     WORKER_FIELD_NUMBER: _ClassVar[int]
     worker: WebhookWorker
 
-    def __init__(self, worker: _Optional[_Union[WebhookWorker, _Mapping]]=...) -> None:
+    def __init__(self, worker: _Optional[_Union[WebhookWorker, _Mapping[_Any, _Any]]]=...) -> None:
         ...
 
 class UpsertWebhookWorkerResponse(_message.Message):

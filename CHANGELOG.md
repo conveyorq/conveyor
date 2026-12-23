@@ -20,6 +20,7 @@ This release lifts the 1 MiB payload ceiling: an operator can raise the cap to 1
 
 - **Cron payloads are size-checked**: `UpsertCron` rejects a payload above 1 MiB (or above the payload cap, when that is lower) with `invalid_argument`. Cron payloads stay inline. They were not size-checked before.
 - **Python client receive limit**: the Python client now accepts responses up to 64 MiB, up from gRPC's 4 MiB default, matching the worker.
+- **Python 3.10 is the minimum** for the Python SDK, up from 3.9. The SDK now requires `protobuf>=7.37.1` and `grpcio>=1.86`, and those releases no longer support Python 3.9.
 
 ### Fixed
 

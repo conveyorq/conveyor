@@ -161,9 +161,9 @@ jobs:
         run: make dashboard
       - name: Lint
         if: matrix.os == 'linux'
-        uses: golangci/golangci-lint-action@v9
+        uses: golangci/golangci-lint-action@v10.0.0
         with:
-          version: v2.15.0
+          version: v2.16.0
           args: --timeout 10m --config .golangci.yml
       - name: License headers
         if: matrix.os == 'linux'
@@ -321,7 +321,7 @@ jobs:
         run: go mod tidy && go mod vendor
       - name: Install kind
         run: |
-          curl -sSLo ./kind https://kind.sigs.k8s.io/dl/v0.24.0/kind-linux-amd64
+          curl -sSLo ./kind https://kind.sigs.k8s.io/dl/v0.33.0/kind-linux-amd64
           chmod +x ./kind
           sudo mv ./kind /usr/local/bin/kind
       - uses: azure/setup-helm@v5

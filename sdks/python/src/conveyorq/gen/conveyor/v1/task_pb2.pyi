@@ -6,7 +6,7 @@ from google.protobuf.internal import enum_type_wrapper as _enum_type_wrapper
 from google.protobuf import descriptor as _descriptor
 from google.protobuf import message as _message
 from collections.abc import Iterable as _Iterable, Mapping as _Mapping
-from typing import ClassVar as _ClassVar, Optional as _Optional, Union as _Union
+from typing import Any as _Any, ClassVar as _ClassVar, Optional as _Optional, Union as _Union
 DESCRIPTOR: _descriptor.FileDescriptor
 
 class TaskState(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
@@ -94,7 +94,7 @@ class TaskEvent(_message.Message):
     attempt: int
     last_error: str
 
-    def __init__(self, id: _Optional[str]=..., queue: _Optional[str]=..., type: _Optional[str]=..., state: _Optional[_Union[TaskState, str]]=..., event_type: _Optional[_Union[TaskEventType, str]]=..., occurred_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]]=..., attempt: _Optional[int]=..., last_error: _Optional[str]=...) -> None:
+    def __init__(self, id: _Optional[str]=..., queue: _Optional[str]=..., type: _Optional[str]=..., state: _Optional[_Union[TaskState, str]]=..., event_type: _Optional[_Union[TaskEventType, str]]=..., occurred_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping[_Any, _Any]]]=..., attempt: _Optional[int]=..., last_error: _Optional[str]=...) -> None:
         ...
 
 class TaskDependency(_message.Message):
@@ -154,7 +154,7 @@ class TaskEnvelope(_message.Message):
     payload_size: int
     payload_chunks: int
 
-    def __init__(self, id: _Optional[str]=..., queue: _Optional[str]=..., type: _Optional[str]=..., payload: _Optional[bytes]=..., content_type: _Optional[str]=..., metadata: _Optional[_Mapping[str, str]]=..., options: _Optional[_Union[TaskOptions, _Mapping]]=..., retried: _Optional[int]=..., last_error: _Optional[str]=..., enqueued_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]]=..., started_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]]=..., completed_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]]=..., progress: _Optional[int]=..., progress_message: _Optional[str]=..., payload_chunked: _Optional[bool]=..., payload_size: _Optional[int]=..., payload_chunks: _Optional[int]=...) -> None:
+    def __init__(self, id: _Optional[str]=..., queue: _Optional[str]=..., type: _Optional[str]=..., payload: _Optional[bytes]=..., content_type: _Optional[str]=..., metadata: _Optional[_Mapping[str, str]]=..., options: _Optional[_Union[TaskOptions, _Mapping[_Any, _Any]]]=..., retried: _Optional[int]=..., last_error: _Optional[str]=..., enqueued_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping[_Any, _Any]]]=..., started_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping[_Any, _Any]]]=..., completed_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping[_Any, _Any]]]=..., progress: _Optional[int]=..., progress_message: _Optional[str]=..., payload_chunked: _Optional[bool]=..., payload_size: _Optional[int]=..., payload_chunks: _Optional[int]=...) -> None:
         ...
 
 class TaskOptions(_message.Message):
@@ -186,7 +186,7 @@ class TaskOptions(_message.Message):
     concurrency_key: str
     retry_policy: RetryPolicy
 
-    def __init__(self, max_retry: _Optional[int]=..., timeout: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping]]=..., deadline: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]]=..., process_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]]=..., unique_key: _Optional[str]=..., unique_ttl: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping]]=..., retention: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping]]=..., priority: _Optional[int]=..., group: _Optional[str]=..., expires_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]]=..., depends_on: _Optional[_Iterable[_Union[TaskDependency, _Mapping]]]=..., concurrency_key: _Optional[str]=..., retry_policy: _Optional[_Union[RetryPolicy, _Mapping]]=...) -> None:
+    def __init__(self, max_retry: _Optional[int]=..., timeout: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping[_Any, _Any]]]=..., deadline: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping[_Any, _Any]]]=..., process_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping[_Any, _Any]]]=..., unique_key: _Optional[str]=..., unique_ttl: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping[_Any, _Any]]]=..., retention: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping[_Any, _Any]]]=..., priority: _Optional[int]=..., group: _Optional[str]=..., expires_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping[_Any, _Any]]]=..., depends_on: _Optional[_Iterable[_Union[TaskDependency, _Mapping[_Any, _Any]]]]=..., concurrency_key: _Optional[str]=..., retry_policy: _Optional[_Union[RetryPolicy, _Mapping[_Any, _Any]]]=...) -> None:
         ...
 
 class RetryPolicy(_message.Message):
@@ -198,5 +198,5 @@ class RetryPolicy(_message.Message):
     base: _duration_pb2.Duration
     max: _duration_pb2.Duration
 
-    def __init__(self, strategy: _Optional[_Union[RetryStrategy, str]]=..., base: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping]]=..., max: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping]]=...) -> None:
+    def __init__(self, strategy: _Optional[_Union[RetryStrategy, str]]=..., base: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping[_Any, _Any]]]=..., max: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping[_Any, _Any]]]=...) -> None:
         ...
