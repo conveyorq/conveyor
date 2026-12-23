@@ -15,7 +15,7 @@ Lose a server node and its work relocates. Lose a worker and its in-flight tasks
 ```mermaid
 flowchart TB
     producers["Producers"]
-    workers["Workers<br/><small>Deployment, autoscaled</small>"]
+    workers["Workers<br/>Deployment, autoscaled"]
 
     svc["<b>Service</b> (ClusterIP)<br/>api :8080 · metrics :9464"]
 
@@ -24,7 +24,7 @@ flowchart TB
         n0["node-0"] <--> n1["node-1"] <--> n2["node-2"]
     end
 
-    pg[("Postgres<br/><small>HA: managed · CloudNativePG · Patroni/Stolon</small>")]
+    pg[("Postgres<br/>HA: managed · CloudNativePG · Patroni/Stolon")]
 
     producers -- "enqueue: HTTP/2 + bearer token" --> svc
     workers -- "session stream (push)" --> svc

@@ -133,7 +133,7 @@ The same git URL works with pip:
 pip install "git+https://github.com/conveyorq/conveyor.git#subdirectory=sdks/python"
 ```
 
-The [Python SDK README](../sdks/python/README.md) covers editable installs from a local checkout. Python 3.9+.
+The [Python SDK README](../sdks/python/README.md) covers editable installs from a local checkout. Python 3.10+.
 
 ## Check that it works
 

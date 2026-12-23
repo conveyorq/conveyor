@@ -184,7 +184,7 @@ runs on a worker written in any other.
 
 - **SDKs.** [Go](sdks/go/README.md) is the reference implementation;
   [TypeScript](sdks/typescript/README.md) (Node 20+) and
-  [Python](sdks/python/README.md) (3.9+, async and sync) match it
+  [Python](sdks/python/README.md) (3.10+, async and sync) match it
   feature-for-feature: a producer client, a worker runtime (push-based dispatch,
   heartbeats, graceful drain), JSON/binary codecs, streamed large payloads, and
   AES-256-GCM end-to-end encryption that is byte-compatible across all three. The SDKs are not yet

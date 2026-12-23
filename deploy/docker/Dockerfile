@@ -17,7 +17,7 @@ WORKDIR /web
 # no longer bundles, so npm installs it first. npm is unused after that; drop it
 # so its vulnerable transitive dependencies (e.g. undici, CVE-2026-12151) leave
 # the image.
-RUN npm install --global corepack@0.36.0 \
+RUN npm install --global corepack@0.37.0 \
  && corepack enable \
  && rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 
@@ -31,7 +31,7 @@ RUN pnpm run build
 
 # The build stage runs on the native build platform and cross-compiles to the
 # target, so multi-arch images build without emulating the Go toolchain.
-FROM --platform=$BUILDPLATFORM golang:1.27.4-alpine AS build
+FROM --platform=$BUILDPLATFORM golang:1.27.5-alpine AS build
 
 WORKDIR /src
 

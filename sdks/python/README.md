@@ -5,7 +5,7 @@ a durable, distributed task queue. It speaks the same wire protocol as the Go an
 TypeScript SDKs, so a task enqueued from any of them runs on a worker written in
 any other.
 
-Requires Python 3.9+. A worker connects to a running Conveyor server
+Requires Python 3.10+. A worker connects to a running Conveyor server
 (`conveyord`); see the [project README](https://github.com/conveyorq/conveyor)
 to start one.
 
