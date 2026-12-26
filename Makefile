@@ -100,13 +100,11 @@ GOVULNCHECK_VERSION := latest
 
 upgrade: upgrade-go upgrade-ts upgrade-py vulncheck ## Upgrade every dependency to its latest version, then scan for CVEs
 
-# Only direct requirements go to @latest; indirect ones move just as far as those
-# need. A blanket `go get -u` would also float modules the Kubernetes libraries
-# pin (kube-openapi is untagged, so -u takes master), breaking the build. An
-# indirect module with a CVE shows up in vulncheck and gets an explicit
-# `go get <module>@<fixed>`.
-upgrade-go: ## Upgrade direct Go dependencies to latest and re-vendor
-	$(GO) get $$(GOFLAGS=-mod=mod $(GO) list -m -f '{{if not (or .Indirect .Main)}}{{.Path}}@latest{{end}}' all)
+# Upgrades every module that provides a package to the build or its tests, the
+# direct and indirect requirements go.mod lists, to its latest minor or patch
+# release. Modules that only appear in the wider module graph are left alone.
+upgrade-go: ## Upgrade every Go dependency in go.mod to latest and re-vendor
+	GOFLAGS=-mod=mod $(GO) get -u -t ./...
 	$(GO) mod tidy
 	$(GO) mod vendor
 

@@ -4,50 +4,69 @@ All notable changes to Conveyor are documented here. The format is based on [Kee
 
 ## [Unreleased]
 
-This release lifts the 1 MiB payload ceiling: an operator can raise the cap to 1 GiB, and payloads over 1 MiB are streamed in chunks from producer to storage to worker, in all three SDKs. It also fixes a node-wide stall a slow database could cause and a gateway that kept receiving work after it closed, and smooths several dashboard workflows. The wire protocol gains backward-compatible messages; older workers keep working unchanged. Postgres deployments apply one new migration (`0013`) on startup.
+### Large Payloads
 
-### Added
+- [Raise the payload cap to 1 GiB](https://github.com/conveyorq/conveyor/commit/426f1ce) with `broker.max_payload_bytes` (env `CONVEYOR_BROKER__MAX_PAYLOAD_BYTES`, Helm `broker.maxPayloadBytes`). The default stays 1 MiB, so nothing changes until you raise it.
+- [Payloads over 1 MiB are streamed end to end](https://github.com/conveyorq/conveyor/commit/426f1ce). They are uploaded, stored, and delivered in chunks, so no server node, cluster hop, or worker holds one whole. Payloads up to 1 MiB still travel inline with the task.
+- [`Enqueue` streams a large payload on its own](https://github.com/conveyorq/conveyor/commit/426f1ce) in the Go, TypeScript, and Python SDKs. To enqueue a file or stream without loading it, use `conveyor.Stream` (Go) or `stream` (TypeScript and Python).
+- [Streaming handlers read a payload as it arrives](https://github.com/conveyorq/conveyor/commit/426f1ce). Every other handler receives it reassembled, exactly like a small one.
+- [An upload commits only once it is complete](https://github.com/conveyorq/conveyor/commit/426f1ce), so an interrupted or truncated upload stores nothing. Delivery is flow-controlled per task, so a slow streaming handler holds back only its own payload.
+- [End-to-end encryption seals streamed payloads one chunk at a time](https://github.com/conveyorq/conveyor/commit/426f1ce), byte-compatible across the three SDKs.
+- [The dashboard shows a payload's size and offers a download for a chunked one](https://github.com/conveyorq/conveyor/commit/426f1ce). `conveyor broker info` and the dashboard's Broker view report the effective cap as `max_payload_bytes`.
+- Plain HTTP producers keep the 1 MiB limit, because the chunked upload is a streaming call that needs an SDK. See [large payloads](docs/usage.md#large-payloads).
 
-- **Large payloads, streamed end to end**: `broker.max_payload_bytes` (env `CONVEYOR_BROKER__MAX_PAYLOAD_BYTES`, Helm `broker.maxPayloadBytes`) sets the largest task payload the server accepts, from 1 byte up to 1 GiB. The default stays 1 MiB, so nothing changes until you raise it. Payloads up to 1 MiB still travel inline with the task; larger ones are uploaded, stored, and delivered in chunks, so no server node, cluster hop, or worker holds one whole.
-  - **SDKs**: `Enqueue` streams a payload over 1 MiB on its own. To enqueue a file or stream without loading it, use `conveyor.Stream` (Go), `stream` (TypeScript), or `stream` (Python). A streaming handler (`Mux.HandleStreamFunc`, `Mux.handleStream`, `Mux.handle_stream`) reads the payload as it arrives; every other handler receives it reassembled, exactly like a small one.
-  - **Reliability**: an upload commits only once it is complete, so an interrupted or truncated upload stores nothing, and delivery is flow-controlled per task, so a slow streaming handler holds back only its own payload.
-  - **Encryption**: end-to-end encryption seals streamed payloads one chunk at a time, byte-compatible across the Go, TypeScript, and Python SDKs.
-  - **Inspection**: tasks report `payload_size` and `payload_chunked`, the dashboard shows the size and offers a download for a chunked payload, `AdminService.GetTaskPayload` streams a payload, and `conveyor broker info` and the dashboard's Broker view report the effective cap as `max_payload_bytes`.
-  - Plain HTTP producers keep the 1 MiB limit: the chunked upload is a streaming call that needs an SDK. See [large payloads](docs/usage.md#large-payloads).
-- **Wire protocol additions** for SDK authors, all backward compatible ([protocol spec](docs/protocol.md)): `TaskService.EnqueueStream` uploads a task header, payload chunks, and a size-checked `PayloadCommit`. A worker that sets `Hello.payload_streaming` receives a chunked payload as `PayloadChunk` frames after its dispatch and returns credit with `PayloadAck`, within the window `Welcome.payload_chunk_window` advertises. A worker that does not set it receives chunked payloads reassembled inline, so existing workers need no change. `TaskEnvelope` and `TaskInfo` gain `payload_chunked`, `payload_size`, and (on the envelope) `payload_chunks`; `AdminService.GetTaskPayload` is new.
+### Server
 
-### Changed
+- [A slow database no longer stalls a node](https://github.com/conveyorq/conveyor/commit/426f1ce). Gateways, the scheduler, the reaper, the group sweeper, the dependency resolver, and the webhook manager waited on the database inside their message handling, and the stream gateway waited on the worker's connection. That work shares one small pool with everything else on the node, so a degraded database could stall dispatch node-wide. It now runs alongside, with the results applied in order. The rule is documented in [architecture](docs/architecture.md).
+- [A closed gateway no longer receives work](https://github.com/conveyorq/conveyor/commit/8a12fea). When a worker session closed, or a webhook registration was paused or deleted, its queues kept counting the gateway until a delivery to it failed, so one more task could be leased to a gateway that no longer existed. The gateway now leaves its queues as it shuts down.
+- [The in-memory broker reports a task's current due time](https://github.com/conveyorq/conveyor/commit/8a12fea) after a retry, run-now, or reschedule moves it. It used to report the original one.
 
-- **Cron payloads are size-checked**: `UpsertCron` rejects a payload above 1 MiB (or above the payload cap, when that is lower) with `invalid_argument`. Cron payloads stay inline. They were not size-checked before.
-- **Python client receive limit**: the Python client now accepts responses up to 64 MiB, up from gRPC's 4 MiB default, matching the worker.
-- **Python 3.10 is the minimum** for the Python SDK, up from 3.9. The SDK now requires `protobuf>=7.37.1` and `grpcio>=1.86`, and those releases no longer support Python 3.9.
+### Dashboard
 
-### Fixed
+- [An action's error can be dismissed](https://github.com/conveyorq/conveyor/commit/8a12fea) instead of lingering.
+- [A confirm step names its action](https://github.com/conveyorq/conveyor/commit/8a12fea), "Confirm cancel" and "Back", rather than pairing "Confirm" with a second "Cancel".
+- [A validation error reads as written](https://github.com/conveyorq/conveyor/commit/8a12fea) instead of carrying an `unknown` code.
+- [The Tasks view keeps its queue and state filters](https://github.com/conveyorq/conveyor/commit/8a12fea) when you switch views and back.
+- [Charts label their axes with round values and sample times](https://github.com/conveyorq/conveyor/commit/8a12fea).
+- [Cron schedules are labeled UTC, and next runs local time](https://github.com/conveyorq/conveyor/commit/8a12fea).
+- [The rate-limit burst field no longer appends what you type to a hidden default](https://github.com/conveyorq/conveyor/commit/8a12fea).
 
-- **A slow database no longer stalls a node**: gateways, the scheduler, the reaper, the group sweeper, the dependency resolver, and the webhook manager used to wait on the database, and the stream gateway on the worker's connection, inside their message handling. That work shares one small pool of workers with every other actor on the node, so a degraded database could stall dispatch node-wide. It now runs alongside instead, with the results applied in order, and the rule is documented in [architecture](docs/architecture.md).
-- **A closed gateway no longer receives work**: when a worker session closed or a webhook registration was paused or deleted, its queues still counted the gateway until a delivery to it failed, so one more task could be leased to a gateway that no longer existed. The gateway is now unregistered from its queues as it shuts down.
-- **Due time on the in-memory broker**: a task read back from the in-memory broker reported its original due time after a retry, run-now, or reschedule had moved it; it now reports the current one.
-- **Dashboard**:
-  - an action's error can be dismissed instead of lingering
-  - a confirm step names the action ("Confirm cancel" and "Back") rather than pairing "Confirm" with a second "Cancel"
-  - a validation error reads as written instead of with an `unknown` code
-  - the Tasks view keeps its queue and state filters when you switch views and back
-  - charts label their axes with round values and sample times
-  - cron schedules are labeled UTC and next runs local time
-  - the rate-limit burst field no longer appends what you type to a hidden default
+### Added APIs
 
-### Deprecated
+- [`conveyor.Stream`](https://pkg.go.dev/github.com/conveyorq/conveyor/sdks/go#Stream)
+- [`Mux.HandleStreamFunc`](https://pkg.go.dev/github.com/conveyorq/conveyor/sdks/go#Mux.HandleStreamFunc)
+- `stream` and `Mux.handleStream` in the TypeScript SDK
+- `stream` and `Mux.handle_stream` in the Python SDK
+- `TaskService.EnqueueStream` and `PayloadCommit`
+- `AdminService.GetTaskPayload`
+- `Hello.payload_streaming`, `Welcome.payload_chunk_window`, `PayloadChunk`, and `PayloadAck`
+- `payload_chunked` and `payload_size` on `TaskEnvelope` and `TaskInfo`, and `payload_chunks` on `TaskEnvelope`
 
-- **`cluster.kubernetes.remoting_port_name` and `cluster.kubernetes.peers_port_name`** are ignored. The Kubernetes discovery provider now reads only `discovery_port_name`; nodes learn each other's remoting and peers ports from the metadata they exchange once they join the cluster. Existing configuration files still load, and the matching `server.KubernetesConfig` fields remain so Go code that sets them still compiles. The Helm chart no longer renders the two keys.
+The wire protocol additions are described in the [protocol spec](docs/protocol.md).
 
-### Dependencies
+### Security
 
-- **Go**: GoAkt v4.5.6 to v4.6.7; pgx v5.11.0 to v5.13.0; Connect v1.21.0 to v1.21.1; OpenTelemetry v1.46.0 to v1.47.0 with the Prometheus exporter v0.68.0 to v0.69.0; the `koanf` environment provider v2.0.1 to v2.0.2; the Kubernetes client modules at v0.37.2, with `kube-openapi` pinned to the revision that version builds against.
-- **TypeScript SDK**: `@bufbuild/protobuf` and `protoc-gen-es` ^2.15.0 to ^2.17.0 (stubs regenerated), Connect ^2.2.0 to ^2.3.0, and Vitest ^5.0.0 to ^5.1.0.
-- **Python SDK**: runtime floors raised to `grpcio>=1.85` and `protobuf>=7.36.2,<8`; stubs regenerated with the protobuf 36.2 and `grpcio-tools` 1.85 plugins, so the generated code refuses to load on an older `protobuf`.
-- **Dashboard**: Vite ^8.3.0 to ^8.3.8, Vitest ^5.0.0 to ^5.1.0, `@vitejs/plugin-react` ^6.1.1 to ^6.3.0, and jsdom ^30.0.1 to ^31.0.1.
-- **Documentation site**: mermaid ^11.17.2 to ^12.3.0.
-- **Toolchain**: golangci-lint v2.13.2 to v2.15.0 in the tools image and CI, and pnpm 12.18.0 as the `packageManager` pin for every pnpm project.
+- Upgrade `pgx` from 5.11.0 to 5.14.0. Upgrade if your `broker.dsn` relies on `require_auth` or `channel_binding=require` without `sslmode=verify-full`: v0.5.0 could accept an impersonating server that skips authentication ([GHSA-95fj-3fxw-g62g](https://github.com/jackc/pgx/security/advisories/GHSA-95fj-3fxw-g62g)).
+- The same upgrade fixes [a panic on malformed server responses](https://github.com/jackc/pgx/security/advisories/GHSA-w9rp-vfrh-q8vv) and [an SQL injection in simple-protocol batches](https://github.com/jackc/pgx/security/advisories/GHSA-j38q-h3ph-jjpq). Conveyor does not send batches.
+
+### Compatibility Notes
+
+- [Postgres deployments apply migration `0013` on startup](https://github.com/conveyorq/conveyor/commit/426f1ce). No manual step is needed.
+- [Existing workers need no change](https://github.com/conveyorq/conveyor/commit/426f1ce). A worker that does not set `Hello.payload_streaming` receives chunked payloads reassembled inline.
+- [`UpsertCron` rejects a payload above 1 MiB](https://github.com/conveyorq/conveyor/commit/426f1ce), or above the payload cap when that is lower, with `invalid_argument`. Cron payloads stay inline and were not size-checked before.
+- [The Python client accepts responses up to 64 MiB](https://github.com/conveyorq/conveyor/commit/426f1ce), up from gRPC's 4 MiB default, matching the worker.
+- [The Python SDK needs Python 3.10](https://github.com/conveyorq/conveyor/commit/8d8be03), up from 3.9. It now requires `protobuf>=7.37.1` and `grpcio>=1.86`, which no longer support Python 3.9.
+- [`cluster.kubernetes.remoting_port_name` and `cluster.kubernetes.peers_port_name` are ignored](https://github.com/conveyorq/conveyor/commit/18bca51). Kubernetes discovery reads only `discovery_port_name`, and nodes learn each other's remoting and peers ports once they join. Existing configuration files still load, the matching `server.KubernetesConfig` fields remain so Go code that sets them still compiles, and the Helm chart no longer renders the two keys.
+
+### Internal Changes
+
+These changes do not affect how Conveyor is used.
+
+- Go: GoAkt v4.5.6 to v4.6.9, Connect v1.21.0 to v1.21.1, OpenTelemetry v1.46.0 to v1.48.0 with the Prometheus exporter v0.68.0 to v0.70.0, `prometheus/client_golang` v1.24.1 to v1.25.0, `koanf` v2.3.6 to v2.4.1, and the Kubernetes client modules at v0.38.0.
+- TypeScript SDK and dashboard: `@bufbuild/protobuf` and `protoc-gen-es` ^2.15.0 to ^2.17.0 (stubs regenerated), Connect ^2.2.0 to ^2.4.2, Vite ^8.3.0 to ^8.4.6, Vitest ^5.0.0 to ^5.1.2, and jsdom ^30.0.1 to ^31.3.0.
+- Python SDK: stubs regenerated with the protobuf 37.1 and grpc 1.86.1 plugins, so the generated code refuses to load on an older `protobuf`.
+- Documentation site: mermaid ^11.17.2 to ^13.0.0.
+- Toolchain: golangci-lint v2.13.2 to v2.16.0, buf v1.73.0 to v1.76.0, and pnpm 12.31.0 as the `packageManager` pin for every pnpm project.
 
 ## [v0.5.0] - 2026-09-21
 
