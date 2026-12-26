@@ -5,6 +5,8 @@
 [![CI](https://img.shields.io/github/actions/workflow/status/conveyorq/conveyor/ci.yml?branch=main&label=build)](https://github.com/conveyorq/conveyor/actions/workflows/ci.yml)
 [![codecov](https://codecov.io/gh/conveyorq/conveyor/graph/badge.svg?token=UD2KFGYOZS)](https://codecov.io/gh/conveyorq/conveyor)
 [![Go Reference](https://pkg.go.dev/badge/github.com/conveyorq/conveyor.svg)](https://pkg.go.dev/github.com/conveyorq/conveyor)
+[![Docker image](https://img.shields.io/github/v/release/conveyorq/conveyor?label=image&logo=docker&logoColor=white)](https://github.com/conveyorq/conveyor/pkgs/container/conveyor)
+[![Helm chart](https://img.shields.io/github/v/release/conveyorq/conveyor?label=helm%20chart&logo=helm&logoColor=white)](https://github.com/orgs/conveyorq/packages/container/package/charts%2Fconveyor)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
 **A distributed, push-based task queue with Go, TypeScript, and Python SDKs.**
